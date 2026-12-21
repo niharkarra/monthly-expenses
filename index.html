@@ -417,7 +417,7 @@ let rules = load(RULES_KEY,[]);
 let tpl = load(TPL_KEY,null) || {...TPL_DEFAULT};
 let baseItems = [];   // from expenses.json (read-only)
 let baseRules = [];   // from recurring.json (read-only)
-let colors = load(COL_KEY,{});
+let colors = {};   // category -> palette index, rebuilt from the data so colours are stable and never repeat among categories that have data
 let pinned = load(PIN_KEY,["Internet","Property Tax","Tesla Car Insurance","NTTA TollTag","Costco Membership"]);   // categories that always get a row in the comparison table, even with no entries yet
 let groups = load(GRP_KEY,{});   // your overrides: category -> "house" | "personal"
 const groupOf = c => groups[c] || GROUP_DEFAULTS[c] || "personal";
@@ -440,9 +440,14 @@ const savePinned = () => localStorage.setItem(PIN_KEY, JSON.stringify(pinned));
 const saveGroups = () => localStorage.setItem(GRP_KEY, JSON.stringify(groups));
 const saveRules = () => { localStorage.setItem(RULES_KEY, JSON.stringify(rules)); cache.clear(); };
 const saveUi = () => localStorage.setItem(UI_KEY, JSON.stringify({range:ui.range, off:ui.off, msort:ui.msort, tsort:ui.tsort, scope:ui.scope, view:ui.view, stack:ui.stack, cents:ui.cents}));
+function buildColors(){
+  const names = [...new Set([...items, ...baseItems].map(i => i.category).concat([...baseRules, ...rules].map(r => r.name)))].sort();
+  colors = {}; names.forEach((c,i) => colors[c] = i % PAL.length);
+}
 function colorOf(c){
-  if (colors[c] == null) { colors[c] = Object.keys(colors).length % PAL.length; localStorage.setItem(COL_KEY, JSON.stringify(colors)); }
-  return PAL[colors[c]];
+  if (colors[c] != null) return PAL[colors[c]];
+  let h = 0; for (const ch of c) h = (h*31 + ch.charCodeAt(0)) >>> 0;   // categories with no data yet (e.g. always-visible empty rows)
+  return PAL[h % PAL.length];
 }
 
 /* ---------- recurring ---------- */
@@ -498,7 +503,7 @@ function compute(){
   months.forEach(m => inMonth(m).forEach(i => { raw[i.category] = (raw[i.category]||0) + i.amount; }));
   const allCats = Object.keys(raw).sort((a,b) => raw[b]-raw[a] || a.localeCompare(b));
   V = { months, raw, allCats, cats: allCats.filter(c => !isHidden(c)), prev: addM(ui.month,-1) };
-  allCats.forEach(colorOf);
+  buildColors();
 }
 
 /* ---------- rendering ---------- */
