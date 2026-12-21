@@ -17,10 +17,11 @@ A small, fast tracker for everything you pay each month, split into **house** co
 
 ## What it does
 
-- **A plain-language summary** at the top says what you spent this month, how it compares with last month, the split between house, personal and investments, and the biggest category. Quick links jump to each section.
+The app has five pages, reached from the dark sidebar (a top bar on a phone): **Overview**, **Month by month**, **Compare months**, **Expenses** and **Manage**. The month, the House / Personal / Investments switch and the category filter sit above every page except Manage. The look follows the household investing plan page: dark sidebar, gradient summary cards, rounded panels.
+
+- **Overview** – a gradient card with the month's total, the change from last month, a bar and legend for house, personal and investments, and quick facts (average, biggest category, highest month). Three tiles show each section's amount, share and change.
 - **House, personal and investments** – every category belongs to one of three sections. Switch the whole page between **All**, **House**, **Personal** and **Investments**, and see each section's total and share at a glance.
 - **Month picker and range** – step through months, and show the last 3, 6, 12 or 24 months, the year to date, or everything.
-- **Summary cards** – the month's total with the change from last month, the split between house, personal and investments, the average per month, the total for the months shown, and the biggest category.
 - **Stacked bar chart** – one bar per month, stacked by category or by section. Hover for the breakdown, click a bar to jump to that month.
 - **Breakdown** – a donut and list for the selected month, with a ▲/▼ for each category against the month before.
 - **Month-wise comparison table** – a House, a Personal and an Investments section, each with a subtotal row and its categories, then a grand total. Click any header to sort by a month, the total, the average or the change. Amounts show in whole dollars; tick **Show cents** for exact figures. Darker cells mean a higher amount for that row.
