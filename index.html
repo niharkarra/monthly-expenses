@@ -10,182 +10,216 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📊%3C/text%3E%3C/svg%3E">
 <style>
 :root{
-  --bg:#f3f5fa; --card:#ffffff; --text:#172033; --muted:#667085; --line:#e5e8f0; --soft:#f6f8fc;
-  --accent:#4f7cff; --accent-ink:#ffffff; --house:#0369a1; --personal:#a21caf; --invest:#b45309; --good:#17a05d; --bad:#e5484d; --hole:#ffffff;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 6px 18px rgba(16,24,40,.06);
-  --radius:14px;
+  --bg:#f5f6fa; --card:#ffffff; --soft:#f8f9fc; --text:#0f172a; --muted:#64748b; --line:#e6e8ef;
+  --accent:#6366f1; --accent2:#06b6d4; --accent-ink:#ffffff; --good:#059669; --bad:#ef4444; --hole:#ffffff;
+  --house:#6366f1; --personal:#06b6d4; --invest:#f59e0b;
+  --house-h:#a5b4fc; --personal-h:#67e8f9; --invest-h:#fcd34d;
+  --side:#0b1020; --side-ink:#cbd5e1; --radius:16px;
+  --shadow:0 1px 2px rgb(15 23 42/.04),0 4px 16px rgb(15 23 42/.06);
 }
 [data-theme="dark"]{
-  --bg:#0e121a; --card:#171c27; --text:#e8ecf5; --muted:#97a3b8; --line:#272f3f; --soft:#1c2230;
-  --accent:#7b9cff; --accent-ink:#0e121a; --house:#38bdf8; --personal:#e879f9; --invest:#fbbf24; --good:#3ecf8e; --bad:#ff7075; --hole:#171c27; --shadow:none;
+  --bg:#0a0e1a; --card:#121829; --soft:#172036; --text:#e5e9f2; --muted:#8b96ad; --line:#232c42;
+  --accent:#818cf8; --accent-ink:#0a0e1a; --good:#34d399; --bad:#f87171; --hole:#121829;
+  --house:#818cf8; --personal:#22d3ee; --invest:#fbbf24; --side:#070a13;
+  --shadow:0 1px 2px rgb(0 0 0/.3),0 8px 24px rgb(0 0 0/.35);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:1180px;margin:0 auto;padding:20px 18px 60px}
-h1{font-size:24px;margin:0;letter-spacing:-.01em}
-h2{font-size:16px;margin:0 0 4px}
-.sub{margin:2px 0 0;color:var(--muted);font-size:13px}
+html{font-size:15px}
+body{margin:0;font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
 .muted{color:var(--muted)}
 .num{text-align:right;font-variant-numeric:tabular-nums}
-.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}
-.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:16px}
-.card-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:10px}
-.hint{margin:0;color:var(--muted);font-size:13px}
+.up{color:var(--bad);font-weight:650} .down{color:var(--good);font-weight:650} .flat{color:var(--muted)}
+a{color:var(--accent)}
+
+/* ---- shell: dark sidebar + content ---- */
+.app{display:grid;grid-template-columns:244px 1fr;min-height:100vh}
+aside{background:var(--side);color:var(--side-ink);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:20px;overflow:hidden}
+aside::before{content:"";position:absolute;width:300px;height:300px;left:-120px;top:-120px;border-radius:50%;background:radial-gradient(circle,#6366f155,transparent 70%);pointer-events:none}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px;font-weight:750;font-size:1.05rem;color:#fff;letter-spacing:-.01em;position:relative}
+.brand .logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#6366f1,#06b6d4);box-shadow:0 6px 18px #6366f166}
+.brand small{display:block;font-weight:500;font-size:.72rem;color:#94a3b8}
+aside nav{display:flex;flex-direction:column;gap:3px;position:relative}
+aside nav a{display:flex;align-items:center;gap:11px;padding:9px 12px;border-radius:10px;color:var(--side-ink);text-decoration:none;font-weight:550;font-size:.9rem;transition:background .15s,color .15s}
+aside nav a .i{width:22px;text-align:center;font-size:1rem}
+aside nav a:hover{background:#ffffff0f;color:#fff}
+aside nav a.on{background:linear-gradient(90deg,#6366f133,#06b6d41a);color:#fff;box-shadow:inset 3px 0 0 #06b6d4}
+.side-foot{margin-top:auto;font-size:.75rem;color:#64748b;padding:0 8px;display:flex;flex-direction:column;gap:8px;position:relative}
+.side-foot button{font:inherit;font-size:.8rem;font-weight:600;color:#e2e8f0;background:#ffffff12;border:1px solid #ffffff22;border-radius:9px;padding:7px 10px;cursor:pointer;text-align:left}
+.side-foot button:hover{background:#ffffff1f}
+.side-foot .st{display:inline-flex;align-items:center;gap:6px}
+.side-foot .st::before{content:"";width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px #10b98133}
+main{padding:26px 30px 60px;min-width:0;max-width:1320px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.top h1{margin:0;font-size:1.55rem;letter-spacing:-.02em}
+.top p{margin:3px 0 0;color:var(--muted);font-size:.86rem;max-width:760px}
+.view{display:none}.view.on{display:block;animation:in .25s ease both}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}}
+
+/* ---- controls ---- */
 button,input,select{font:inherit;color:var(--text)}
-input,select{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px;min-width:0}
-input:focus,select:focus,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 10px;min-width:0}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 12px}
 button:hover{background:var(--soft)}
-button.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;font-weight:600}
-button.primary:hover{filter:brightness(1.07);background:var(--accent)}
-button.icon{padding:7px 10px;line-height:1}
+button.primary{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;border-color:transparent;font-weight:650;box-shadow:0 4px 14px #6366f155}
+button.primary:hover{filter:brightness(1.08);background:linear-gradient(135deg,#6366f1,#4f46e5)}
+button.icon{padding:6px 10px;line-height:1}
 button.link{border:0;background:none;color:var(--accent);padding:2px 4px}
 button.del{color:var(--bad);border-color:transparent;background:none;padding:4px 8px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}
-.controls{display:flex;gap:14px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:5}
+.f{display:flex;flex-direction:column;gap:4px;font-size:.74rem;color:var(--muted);font-weight:600}
+label.chk{display:inline-flex;gap:6px;align-items:center;font-size:.84rem;color:var(--muted);cursor:pointer}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-end;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:12px 16px;margin-bottom:16px;position:sticky;top:10px;z-index:6}
+.ctl[hidden]{display:none}
 .mnav{display:flex;gap:6px;align-items:center}
-.chips{display:block}
-.chip{display:inline-flex;gap:7px;align-items:center;border-radius:999px;padding:5px 11px;font-size:13px}
+.seg3{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--soft)}
+.seg3 button{border:0;border-radius:0;background:transparent;padding:7px 14px;font-size:.84rem;font-weight:600;color:var(--muted)}
+.seg3 button[aria-pressed="true"]{background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff}
+.filt{flex-basis:100%}
+.filt summary{list-style:none;cursor:pointer;display:inline-flex;gap:8px;align-items:center;font-size:.82rem;font-weight:650;color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:999px;padding:5px 12px}
+.filt summary::-webkit-details-marker{display:none}
+.filt .body{margin-top:12px}
+.chipgrp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.grpline{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700;min-width:96px}
+.chip{display:inline-flex;gap:7px;align-items:center;border-radius:999px;padding:5px 12px;font-size:.82rem;font-weight:600}
 .chip[aria-pressed="false"]{opacity:.45;text-decoration:line-through}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:16px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
-.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.kpi .v{font-size:26px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
-.kpi .d{font-size:13px}
-.up{color:var(--bad)} .down{color:var(--good)} .flat{color:var(--muted)}
-.grid2{display:grid;grid-template-columns:1.6fr 1fr;gap:16px}
-.grid2>.card{min-width:0}
-@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+
+/* ---- cards, hero, tiles ---- */
+.cards{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-bottom:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px;min-width:0;position:relative;overflow:hidden;margin-bottom:16px}
+.cards>.card{margin-bottom:0}
+.card h3{margin:0 0 4px;font-size:.76rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:700}
+.card .hint,.hint{margin:0 0 4px;color:var(--muted);font-size:.84rem}
+.card-head{display:flex;gap:10px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:12px}
+.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7;align-self:start}.c12{grid-column:span 12}
+.nw{grid-column:span 12;color:#fff;border:0;background:linear-gradient(120deg,#1e1b4b 0%,#4338ca 45%,#0891b2 100%);padding:24px 26px}
+.nw::after{content:"";position:absolute;right:-80px;top:-120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#22d3ee55,transparent 70%);pointer-events:none}
+.nw h3{color:#c7d2fe}
+.nw .big{font-size:2.6rem;font-weight:800;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
+.nw .note{color:#e0e7ff;font-size:.9rem;margin-top:6px}
+.nw .up{color:#fecaca}.nw .down{color:#bbf7d0}.nw .flat{color:#c7d2fe}
+.nw .stack{display:flex;height:12px;border-radius:999px;overflow:hidden;margin:18px 0 10px;background:#ffffff22}
+.nw .stack span{height:100%}
+.hlegend{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.84rem;color:#e0e7ff}
+.hlegend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.hlegend b{color:#fff;margin-left:4px}
+.flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+.flag{font-size:.78rem;font-weight:650;padding:5px 11px;border-radius:999px;background:#ffffff18;border:1px solid #ffffff30}
+.tile::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c,var(--accent))}
+.tile .v{font-size:1.6rem;font-weight:780;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tile .s{color:var(--muted);font-size:.82rem}
+.vban{position:relative;overflow:hidden;border-radius:var(--radius);padding:18px 20px;margin-bottom:16px;color:#fff;background:linear-gradient(120deg,#1e1b4b,#4338ca 55%,#0891b2);box-shadow:var(--shadow)}
+.vban::after{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffffff2e,transparent 70%);pointer-events:none}
+.vban .row{position:relative;z-index:1;gap:12px}
+.vban .m{flex:1 1 150px;background:#ffffff18;border:1px solid #ffffff2a;border-radius:12px;padding:10px 14px;backdrop-filter:blur(6px)}
+.vban .m .l{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:#e0e7ff;font-weight:700}
+.vban .m .v{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}
+.vban .m .v.neg{color:#fecaca}.vban .m .v.pos{color:#bbf7d0}
+.ta{border-top:3px solid var(--accent)}
+
+/* ---- charts ---- */
 .chartwrap{position:relative}
 svg{display:block;width:100%;height:auto}
 svg .grid{stroke:var(--line);stroke-width:1}
-svg .ax{fill:var(--muted);font-size:11px}
+svg .ax{fill:var(--muted);font-size:12px}
 svg .selbg{fill:var(--accent);opacity:.1}
 svg .hit{fill:transparent;cursor:pointer}
 svg .hit:hover{fill:var(--accent);opacity:.08}
-.tip{position:absolute;pointer-events:none;background:var(--text);color:var(--bg);border-radius:10px;padding:8px 10px;font-size:12px;min-width:150px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tip{position:absolute;pointer-events:none;background:#0f172a;color:#f1f5f9;border-radius:10px;padding:8px 10px;font-size:12px;min-width:150px;z-index:9;box-shadow:0 8px 24px rgba(0,0,0,.3)}
 .tip b{display:block;margin-bottom:3px}
 .tip div{display:flex;justify-content:space-between;gap:14px}
-.donutbox{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.donut{width:150px;height:150px;border-radius:50%;flex:none;position:relative}
-.donut::after{content:"";position:absolute;inset:26px;border-radius:50%;background:var(--hole)}
-.donut span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-weight:700;font-size:15px}
-.legend{flex:1;min-width:200px;display:flex;flex-direction:column;gap:5px}
-.legend div{display:flex;gap:8px;align-items:center;font-size:13px}
-.legend .n{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tablewrap{overflow:auto;max-width:100%;border-radius:10px}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-th{font-size:12px;color:var(--muted);font-weight:600;background:var(--soft);position:sticky;top:0}
+.cleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.82rem;margin-top:10px;color:var(--muted)}
+.donutbox{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+.donut{width:170px;height:170px;border-radius:50%;flex:none;position:relative;align-self:center}
+.donut::after{content:"";position:absolute;inset:28px;border-radius:50%;background:var(--hole)}
+.donut span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1;font-weight:800;font-size:1.05rem}
+.legend{display:flex;flex-direction:column;gap:2px}
+.legend div{display:flex;gap:8px;align-items:center;font-size:.84rem;padding:5px 0;border-bottom:1px solid var(--line)}
+.legend div:last-child{border-bottom:0}
+.legend .n{flex:1;white-space:normal}
+
+/* ---- tables ---- */
+.tablewrap{overflow:auto;max-width:100%;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th{background:var(--soft);font-weight:650;font-size:.7rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);position:sticky;top:0;z-index:2}
 th.sortable{cursor:pointer;user-select:none}
 th.sortable:hover{color:var(--text)}
 th.cur,td.cur{box-shadow:inset 0 -2px 0 var(--accent)}
-td.sticky,th.sticky{position:sticky;left:0;background:var(--card);z-index:1}
-th.sticky{background:var(--soft);z-index:2}
-tfoot td{font-weight:700;background:var(--soft)}
-.badge{font-size:11px;padding:2px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted)}
-.badge.rec{color:var(--accent)}
+td.sticky,th.sticky{position:sticky;left:0;background:var(--card);z-index:1;white-space:normal;min-width:150px;max-width:230px}
+th.sticky{background:var(--soft);z-index:3}
+tbody tr:hover td:not([style]){background:var(--soft)}
+tfoot td{font-weight:750;background:var(--soft)}
+tr.grp td{background:var(--soft);font-weight:750}
+tr.grp td.sticky{background:var(--soft)}
+td.addcell{cursor:pointer}
+td.addcell:hover{background:var(--soft);outline:1px dashed var(--accent);outline-offset:-3px}
+.badge{font-size:.7rem;padding:2px 9px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-weight:650}
+.badge.rec{color:var(--accent);border-color:var(--accent)}
 .badge.house{color:var(--house);border-color:var(--house)}
 .badge.personal{color:var(--personal);border-color:var(--personal)}
 .badge.invest{color:var(--invest);border-color:var(--invest)}
-.seg3{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.seg3 button{border:0;border-radius:0;background:var(--card);padding:8px 14px}
-.seg3 button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
-.chipgrp{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.grpline{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);min-width:84px}
-td.addcell{cursor:pointer}
-label.chk{display:inline-flex;gap:6px;align-items:center;font-size:14px;color:var(--muted);cursor:pointer}
-td.addcell:hover{background:var(--soft);outline:1px dashed var(--accent);outline-offset:-3px}
-tr.grp td{background:var(--soft);font-weight:700}
-tr.grp td.sticky{background:var(--soft)}
-.split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:8px 0 4px;background:var(--line)}
-.split span{display:block;height:100%}
+.ext{font-size:.78rem;white-space:nowrap;margin-left:6px;text-decoration:none}
+.ext:hover{text-decoration:underline}
 .bar{height:8px;border-radius:4px;display:inline-block;vertical-align:middle}
 .empty{padding:28px;text-align:center;color:var(--muted);white-space:normal}
-dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--text);padding:20px;max-width:440px;width:92vw;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-dialog::backdrop{background:rgba(10,14,22,.55)}
+
+/* ---- dialog ---- */
+dialog{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);padding:22px;max-width:460px;width:92vw;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,14,26,.6)}
+dialog h2{margin:0 0 4px;font-size:1.1rem}
 dialog form{display:grid;gap:12px}
-details.menu{position:relative}
-details.menu summary{list-style:none;cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:9px;padding:8px 12px}
-details.menu summary::-webkit-details-marker{display:none}
-details.menu .pop{position:absolute;right:0;top:calc(100% + 6px);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;display:grid;gap:6px;min-width:170px;box-shadow:var(--shadow);z-index:20}
-details.manage>summary{cursor:pointer;font-weight:600;list-style:none}
-details.manage>summary::before{content:"▸ ";color:var(--muted)}
-details.manage[open]>summary::before{content:"▾ "}
-footer{color:var(--muted);font-size:12.5px;text-align:center;margin-top:24px}
-a{color:var(--accent)}
-/* readability pass */
-.ext{font-size:13px;white-space:nowrap;margin-left:6px;text-decoration:none}
-.ext:hover{text-decoration:underline}
-.cleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:10px;color:var(--muted)}
-#matrix th,#matrix td{padding:11px 10px;font-size:15px}
-#matrix td.sticky,#matrix th.sticky{white-space:normal;min-width:150px;max-width:230px}
-.donutbox{flex-direction:column;align-items:stretch}
-.donutbox .donut{align-self:center;width:170px;height:170px}
-.donutbox .legend{min-width:0}
-.legend div{padding:3px 0;border-bottom:1px solid var(--line)}
-.legend div:last-child{border-bottom:0}
-body{font-size:16px;line-height:1.55}
-main{padding-top:26px}
-h1{font-size:30px}
-h2{font-size:20px;margin:0 0 6px}
-.sub{font-size:15px}
-.hint{font-size:14.5px}
-.card{padding:22px;margin-bottom:24px;border-radius:16px}
-table{font-size:15.5px}
-th{font-size:13px;letter-spacing:.01em}
-th,td{padding:12px 14px}
-.kpis{gap:16px;margin-bottom:24px}
-.kpi{padding:18px 20px}
-.kpi .k{font-size:13px}
-.kpi .v{font-size:32px}
-.kpi .d{font-size:14.5px}
-.headline{font-size:20px;line-height:1.6;margin:0 0 20px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:14px}
-.headline b{font-variant-numeric:tabular-nums}
-.controls{padding:12px 18px;margin-bottom:12px;top:8px;gap:18px;align-items:flex-end}
-.jump{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 18px}
-.jump a{padding:6px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);text-decoration:none;font-size:14px}
-.jump a:hover{background:var(--soft)}
-[id^="sec-"],#headline{scroll-margin-top:96px}
-.legend div{font-size:14.5px}
-.legend .n{white-space:normal;overflow:visible}
-.chip{font-size:14px;padding:6px 12px}
-.badge{font-size:12px}
-details.manage>summary{font-size:17px}
-.seg3 button{font-size:15px}
-@media (max-width:700px){.controls{position:static}.kpi .v{font-size:23px}}
-@media print{.controls,.top .row,button,details.menu{display:none!important}.card,.kpi{box-shadow:none}}
+
+/* ---- small screens ---- */
+@media(max-width:1000px){.c4,.c5,.c7{grid-column:span 12}}
+@media(max-width:900px){
+  .app{grid-template-columns:1fr}
+  aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px;padding:12px}
+  aside nav{flex-direction:row;overflow-x:auto;flex:1 1 100%;order:3}
+  aside nav a{white-space:nowrap;padding:7px 11px}
+  .side-foot{margin:0 0 0 auto;flex-direction:row;flex-wrap:wrap;order:2}
+  .side-foot .st,.side-foot .small{display:none}
+  main{padding:18px 14px 50px}
+  .ctl{position:static}
+  .nw .big{font-size:2.1rem}
+}
+@media print{aside,.ctl,button{display:none!important}.app{display:block}main{padding:0}.card,.nw{box-shadow:none}}
 </style>
 </head>
 <body>
-<main>
-  <header class="top">
-    <div>
-      <h1>📊 Monthly Expenses</h1>
-      <p class="sub">House, personal and investment costs, month by month. Your data stays in this browser.</p>
-    </div>
-    <div class="row">
-      <button class="primary" id="addBtn">+ Add expense</button>
-      <details class="menu"><summary>Data ▾</summary>
-        <div class="pop">
-          <button id="exportJson">Export JSON (backup)</button>
-          <button id="exportCsv">Export CSV</button>
-          <button id="importBtn">Import JSON</button>
-        </div>
-      </details>
-      <button class="icon" id="themeBtn" aria-label="Switch light or dark theme" title="Switch theme">🌓</button>
-      <input type="file" id="importFile" accept="application/json" hidden>
-    </div>
-  </header>
-
-  <nav class="jump" aria-label="Jump to a section">
-    <a href="#headline">Overview</a><a href="#sec-charts">Charts</a><a href="#sec-compare">Month by month</a><a href="#sec-two">Compare two months</a><a href="#sec-list">All expenses</a>
+<div class="app">
+<aside>
+  <div class="brand"><span class="logo">📊</span><span>Monthly Expenses<small>House · personal · investments</small></span></div>
+  <nav aria-label="Pages">
+    <a href="#overview" data-v="overview"><span class="i">🏠</span>Overview</a>
+    <a href="#months" data-v="months"><span class="i">🗓️</span>Month by month</a>
+    <a href="#compare" data-v="compare"><span class="i">⚖️</span>Compare months</a>
+    <a href="#expenses" data-v="expenses"><span class="i">🧾</span>Expenses</a>
+    <a href="#manage" data-v="manage"><span class="i">⚙️</span>Manage</a>
   </nav>
+  <div class="side-foot">
+    <span class="st small">Saved in this browser</span>
+    <button id="exportJson">Export backup (JSON)</button>
+    <button id="exportCsv">Export CSV</button>
+    <button id="importBtn">Import backup</button>
+    <button id="themeBtn" aria-label="Switch light or dark theme" title="Switch theme">🌓 Light / dark</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+</aside>
 
-  <section class="card controls" aria-label="Filters">
+<main>
+  <div class="top">
+    <div>
+      <h1 id="vtitle">Overview</h1>
+      <p id="vsub">Where the money went this month, and how it compares.</p>
+    </div>
+    <button class="primary" id="addBtn">+ Add expense</button>
+  </div>
+
+  <section class="ctl" id="ctl" aria-label="Filters">
     <label class="f">Month
       <span class="mnav">
         <button class="icon" id="prevM" aria-label="Previous month">‹</button>
@@ -194,7 +228,7 @@ details.manage>summary{font-size:17px}
         <button class="link" id="thisM">This month</button>
       </span>
     </label>
-    <div class="f" style="font-size:12px;color:var(--muted)">Show
+    <div class="f">Show
       <span class="seg3" id="viewSeg" role="group" aria-label="Which expenses to show">
         <button data-view="all" aria-pressed="true">All</button><button data-view="house" aria-pressed="false">🏠 House</button><button data-view="personal" aria-pressed="false">👤 Personal</button><button data-view="invest" aria-pressed="false">📈 Investments</button>
       </span>
@@ -205,71 +239,82 @@ details.manage>summary{font-size:17px}
         <option value="24">Last 24</option><option value="ytd">Year to date</option><option value="all">Everything</option>
       </select>
     </label>
-  </section>
-
-  <section class="card" style="padding:14px 22px">
-    <details class="manage" id="filterCard">
+    <details class="filt" id="filterCard">
       <summary id="filterSummary">Filter categories</summary>
-      <div style="margin-top:14px">
-        <div class="muted" style="font-size:13px;margin-bottom:6px">Tap a category to hide or show it. Every number on the page follows. <button class="link" id="allCats">show all</button><button class="link" id="noCats">hide all</button></div>
-        <div class="chips" id="chips"></div>
+      <div class="body">
+        <div class="muted" style="font-size:.82rem;margin-bottom:8px">Tap a category to hide or show it. Every number on the page follows. <button class="link" id="allCats">show all</button><button class="link" id="noCats">hide all</button></div>
+        <div id="chips"></div>
       </div>
     </details>
   </section>
 
-  <p class="headline" id="headline" aria-live="polite"></p>
-
-  <section class="kpis" id="kpis" aria-live="polite"></section>
-
-  <section class="grid2" id="sec-charts">
-    <div class="card">
-      <div class="card-head"><div><h2>Spending by month</h2><p class="hint">Click a bar to jump to that month.</p></div>
-        <label class="f">Stack by <select id="stack"><option value="category">Category</option><option value="group">House, personal &amp; investments</option></select></label></div>
-      <div class="chartwrap" id="chartwrap"><div id="chart"></div><div class="tip" id="tip" hidden></div></div>
-    </div>
-    <div class="card">
-      <div class="card-head"><div><h2 id="brkTitle">Breakdown</h2><p class="hint">Share of the selected month, with change vs the month before.</p></div></div>
-      <div id="breakdown"></div>
-    </div>
-  </section>
-
-  <section class="card" id="sec-compare">
-    <div class="card-head">
-      <div><h2>Month-wise comparison</h2><p class="hint">Click any column header to sort. A darker cell means a higher amount for that row. Red means up, green means down. Click a blank cell to add an entry.</p></div>
-      <label class="chk"><input type="checkbox" id="cents"> Show cents</label>
-    </div>
-    <div class="tablewrap"><table id="matrix"></table></div>
-  </section>
-
-  <section class="card" id="sec-two">
-    <div class="card-head">
-      <div><h2>Compare two months</h2><p class="hint">Biggest changes first.</p></div>
-      <div class="row">
-        <label class="f">Month A <select id="cmpA"></select></label>
-        <label class="f">Month B <select id="cmpB"></select></label>
-        <button id="swapAB" class="icon" title="Swap" aria-label="Swap months">⇄</button>
+  <!-- Overview -->
+  <div class="view on" id="v-overview">
+    <div class="cards">
+      <div class="card nw" id="hero" aria-live="polite"></div>
+      <div id="kpis" style="display:contents" aria-live="polite"></div>
+      <div class="card c7">
+        <div class="card-head"><div><h3>Spending by month</h3><p class="hint">Click a bar to jump to that month.</p></div>
+          <label class="f">Stack by <select id="stack"><option value="category">Category</option><option value="group">House, personal &amp; investments</option></select></label></div>
+        <div class="chartwrap" id="chartwrap"><div id="chart"></div><div class="tip" id="tip" hidden></div></div>
+      </div>
+      <div class="card c5">
+        <div class="card-head"><div><h3 id="brkTitle">Breakdown</h3><p class="hint">Share of the selected month, with change vs the month before.</p></div></div>
+        <div id="breakdown"></div>
       </div>
     </div>
-    <div class="tablewrap"><table id="cmp"></table></div>
-  </section>
+  </div>
 
-  <section class="card" id="sec-list">
-    <div class="card-head">
-      <div><h2>Expenses</h2><p class="hint" id="entCount"></p></div>
-      <div class="row">
-        <input type="search" id="q" placeholder="Search category or note" aria-label="Search expenses" style="width:210px">
-        <select id="scope" aria-label="Which months to list">
-          <option value="month">Selected month</option><option value="range">Months shown</option><option value="all">Everything</option>
-        </select>
+  <!-- Month by month -->
+  <div class="view" id="v-months">
+    <div class="vban" id="bn-months"></div>
+    <div class="card ta">
+      <div class="card-head">
+        <div><h3>Month-wise comparison</h3><p class="hint">Click any column header to sort. A darker cell means a higher amount for that row. Red means up, green means down. Click a blank cell to add an entry.</p></div>
+        <label class="chk"><input type="checkbox" id="cents"> Show cents</label>
       </div>
+      <div class="tablewrap"><table id="matrix"></table></div>
     </div>
-    <div class="tablewrap" style="max-height:480px"><table id="entries"></table></div>
-  </section>
+  </div>
 
-  <section class="card">
-    <details class="manage">
-      <summary>Recurring expenses</summary>
-      <p class="hint" style="margin:8px 0 12px">Added automatically to every month from the start month to the end month (leave the end empty for no end).</p>
+  <!-- Compare -->
+  <div class="view" id="v-compare">
+    <div class="vban" id="bn-compare"></div>
+    <div class="card ta" style="--c:var(--accent)">
+      <div class="card-head">
+        <div><h3>Compare two months</h3><p class="hint">Biggest changes first.</p></div>
+        <div class="row">
+          <label class="f">Month A <select id="cmpA"></select></label>
+          <label class="f">Month B <select id="cmpB"></select></label>
+          <button id="swapAB" class="icon" title="Swap" aria-label="Swap months">⇄</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="cmp"></table></div>
+    </div>
+  </div>
+
+  <!-- Expenses -->
+  <div class="view" id="v-expenses">
+    <div class="vban" id="bn-list"></div>
+    <div class="card ta">
+      <div class="card-head">
+        <div><h3>Expenses</h3><p class="hint" id="entCount"></p></div>
+        <div class="row">
+          <input type="search" id="q" placeholder="Search category or note" aria-label="Search expenses" style="width:220px">
+          <select id="scope" aria-label="Which months to list">
+            <option value="month">Selected month</option><option value="range">Months shown</option><option value="all">Everything</option>
+          </select>
+        </div>
+      </div>
+      <div class="tablewrap" style="max-height:560px"><table id="entries"></table></div>
+    </div>
+  </div>
+
+  <!-- Manage -->
+  <div class="view" id="v-manage">
+    <div class="card ta">
+      <h3>Recurring expenses</h3>
+      <p class="hint" style="margin-bottom:12px">Added automatically to every month from the start month to the end month (leave the end empty for no end).</p>
       <form class="row" id="recForm" style="align-items:flex-end">
         <label class="f" style="flex:1;min-width:150px">Name <input type="text" id="recName" required placeholder="e.g. Internet"></label>
         <label class="f">Amount <input type="number" id="recAmt" step="0.01" min="0" required style="width:110px"></label>
@@ -278,34 +323,31 @@ details.manage>summary{font-size:17px}
         <label class="f">End (optional) <input type="month" id="recEnd"></label>
         <button type="submit" class="primary">Add recurring</button>
       </form>
-      <div class="tablewrap" style="margin-top:10px"><table><tbody id="recRows"></tbody></table></div>
-    </details>
-  </section>
+      <div class="tablewrap" style="margin-top:12px"><table><tbody id="recRows"></tbody></table></div>
+    </div>
 
-  <section class="card">
-    <details class="manage">
-      <summary>Typical monthly costs</summary>
-      <p class="hint" style="margin:8px 0 12px">Edit the amounts, save, then add them all to the selected month. Categories already logged for that month are skipped.</p>
+    <div class="card ta">
+      <h3>Typical monthly costs</h3>
+      <p class="hint" style="margin-bottom:12px">Edit the amounts, save, then add them all to the selected month. Categories already logged for that month are skipped.</p>
       <div class="tablewrap"><table><tbody id="tplRows"></tbody></table></div>
-      <div class="row" style="margin-top:10px">
+      <div class="row" style="margin-top:12px">
         <span class="muted">Template total: <b id="tplTotal"></b></span>
         <button id="tplSave" style="margin-left:auto">Save template</button>
         <button id="tplApply" class="primary">Add to selected month</button>
       </div>
-    </details>
-  </section>
+    </div>
 
-  <section class="card">
-    <details class="manage">
-      <summary>Categories: house, personal or investments, and always-visible rows</summary>
-      <p class="hint" style="margin:8px 0 12px">Choose which side each category belongs to, and which ones always get a row in the comparison table, even before you have any entries (click a blank cell there to add one). Your choices are saved in this browser.</p>
+    <div class="card ta">
+      <h3>Categories</h3>
+      <p class="hint" style="margin-bottom:12px">Choose which section each category belongs to (house, personal or investments), and which ones always get a row in the month-by-month table, even before you have any entries (click a blank cell there to add one). Your choices are saved in this browser.</p>
       <div class="tablewrap"><table><tbody id="grpRows"></tbody></table></div>
-    </details>
-  </section>
+    </div>
 
-  <footer>Stored only in this browser (localStorage). Use <b>Data → Export JSON</b> to back up or move to another device.
-    <br>Entries marked <span class="badge">repo</span> come from <code>expenses.json</code> and <span class="badge rec">recurring</span> from <code>recurring.json</code> or your own recurring rules.</footer>
+    <p class="muted" style="font-size:.82rem">Everything is stored only in this browser (localStorage). Use <b>Export backup</b> in the sidebar to save it or move it to another device.
+      Entries marked <span class="badge">repo</span> come from <code>expenses.json</code> and <span class="badge rec">recurring</span> from <code>recurring.json</code> or your own recurring rules.</p>
+  </div>
 </main>
+</div>
 
 <dialog id="dlg">
   <form id="form" method="dialog">
@@ -493,18 +535,15 @@ function renderKpis(){
   const m = ui.month, cur = monthTotal(m), prev = monthTotal(V.prev);
   const tots = V.months.map(monthTotal), sum = r2(tots.reduce((a,b)=>a+b,0)), avg = r2(sum/V.months.length);
   const sums = catSums(m), top = Object.entries(sums).sort((a,b)=>b[1]-a[1])[0];
-  const hi = Math.max(...tots), hiM = V.months[tots.indexOf(hi)], gs = groupSums(m), gt = r2(Object.values(gs).reduce((a,b)=>a+b,0)), gline = GROUPS.filter(([g]) => gs[g]).map(([g]) => `${gname(g).toLowerCase()} <b>${fmt(gs[g])}</b> (${gt?Math.round(gs[g]/gt*100):0}%)`);
-  const dd = r2(cur-prev), top2 = top ? top[0] : "";
-  $("headline").innerHTML = cur
-    ? `In <b>${lbl(m)}</b> your total was <b>${fmt(cur)}</b>${prev ? `, <b>${fmt(Math.abs(dd))}</b> ${dd<0?"less":dd>0?"more":"the same"}${dd?"":" "} than in ${lbl(V.prev)}` : ""}. That is ${gline.join(", ").replace(/, ([^,]*)$/, " and $1")}. The biggest category was <b>${esc(top2)}</b> at ${fmt(top[1])}.`
-    : `Nothing is logged for <b>${lbl(m)}</b> yet. Pick another month, or use “+ Add expense”.`;
-  $("kpis").innerHTML = `
-    <div class="kpi"><div class="k">${lbl(m)} total</div><div class="v">${fmt(cur)}</div><div class="d">${delta(cur,prev,lbl(V.prev))}</div></div>
-    <div class="kpi"><div class="k">Where it went · ${lbl(m)}</div>
-      ${GROUPS.map(([g,l]) => `<div class="d" style="margin-top:${g==="house"?6:0}px"><span class="dot" style="background:${gcolor(g)}"></span> ${gname(g)} <b>${fmt(gs[g])}</b> <span class="muted">${gt?Math.round(gs[g]/gt*100):0}%</span></div>`).join("")}
-      <div class="split">${GROUPS.map(([g]) => `<span style="width:${gt?gs[g]/gt*100:0}%;background:${gcolor(g)}"></span>`).join("")}</div></div>
-    <div class="kpi"><div class="k">Average per month</div><div class="v">${fmt(avg)}</div><div class="d">${delta(cur,avg,"average")}</div><div class="d muted" style="margin-top:4px">${V.months.length} month${V.months.length>1?"s":""}: ${fmt(sum)} in total.<br>Highest: ${hi?lbl(hiM)+" ("+fmt(hi)+")":"—"}</div></div>
-    <div class="kpi"><div class="k">Biggest category</div><div class="v" style="font-size:24px;line-height:1.4">${top?esc(top[0]):"—"}</div><div class="d muted">${top?fmt(top[1])+" · "+Math.round(top[1]/cur*100)+"% of "+lbl(m):"nothing logged"}</div></div>`;
+  const hi = Math.max(...tots), hiM = V.months[tots.indexOf(hi)], gs = groupSums(m), pg = groupSums(V.prev);
+  const gt = r2(Object.values(gs).reduce((a,b)=>a+b,0)), pct = g => gt ? Math.round(gs[g]/gt*100) : 0;
+  $("hero").innerHTML = `<h3>${lbl(m)} · total</h3><div class="big">${fmt(cur)}</div>
+    <div class="note">${prev || cur ? delta(cur, prev, lbl(V.prev)) : ""}</div>
+    <div class="stack">${GROUPS.map(([g]) => `<span style="width:${gt?gs[g]/gt*100:0}%;background:var(--${g}-h)"></span>`).join("")}</div>
+    <div class="hlegend">${GROUPS.map(([g]) => `<span><i style="background:var(--${g}-h)"></i>${gname(g)} <b>${fmt(gs[g])}</b> ${pct(g)}%</span>`).join("")}</div>
+    <div class="flags"><span class="flag">Average ${fmt0(avg)} / month</span>${top ? `<span class="flag">Biggest: ${esc(top[0])} ${fmt0(top[1])}</span>` : ""}${hi ? `<span class="flag">Highest in range: ${lbl(hiM)} ${fmt0(hi)}</span>` : ""}<span class="flag">${V.months.length} month${V.months.length>1?"s":""}: ${fmt0(sum)}</span></div>`;
+  $("kpis").innerHTML = GROUPS.map(([g,l]) => `<div class="card tile c4" style="--c:var(--${g})"><h3>${l}</h3><div class="v">${fmt(gs[g])}</div>
+    <div class="s">${pct(g)}% of ${lbl(m)} · ${delta(gs[g], pg[g], "")}</div></div>`).join("");
 }
 function niceMax(v){
   if (v<=0) return 100; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v/p;
@@ -581,7 +620,8 @@ function fillCmpSelects(){
   if (!ui.cmpA) ui.cmpA = ui.month; if (!ui.cmpB) ui.cmpB = addM(ui.month,-1);
   for (const [id,v] of [["cmpA",ui.cmpA],["cmpB",ui.cmpB]]) { $(id).innerHTML = opts + (list.includes(v)?"":`<option value="${v}">${lbl(v)}</option>`); $(id).value = v; }
 }
-function renderCompare(){
+function renderCompare(){ renderCompareTable(); renderBanners(); }
+function renderCompareTable(){
   const A = catSums(ui.cmpA), B = catSums(ui.cmpB), cats = [...new Set([...Object.keys(A),...Object.keys(B)])];
   if (!cats.length) { $("cmp").innerHTML = '<tbody><tr><td class="empty">Nothing logged in either month.</td></tr></tbody>'; return; }
   const rows = cats.map(c => ({c, a:A[c]||0, b:B[c]||0, d:r2((A[c]||0)-(B[c]||0))})).sort((x,y) => Math.abs(y.d)-Math.abs(x.d) || x.c.localeCompare(y.c));
@@ -599,12 +639,15 @@ function scopeMonths(){
   if (ui.scope==="range") return V.months;
   const [a,b] = extent(); return monthsBetween(a, b>ui.month?b:ui.month);
 }
-function renderEntries(){
+function renderEntries(){ renderEntriesTable(); renderBanners(); }
+let _list = [];
+function renderEntriesTable(){
   const q = ui.q.trim().toLowerCase();
   let list = scopeMonths().flatMap(inMonth).filter(i => !isHidden(i.category) && (!q || (i.category+" "+(i.note||"")).toLowerCase().includes(q)));
   const src = i => i.recurring ? "recurring" : i.base ? "repo" : "yours";
   const key = (i,k) => k==="amount" ? i.amount : k==="src" ? src(i) : k==="grp" ? groupOf(i.category) : k==="note" ? (i.note||"") : k==="category" ? i.category : i.date;
   list = [...list].sort(sorter(ui.tsort, key));
+  _list = list;
   const sum = r2(list.reduce((a,i)=>a+i.amount,0));
   $("entCount").textContent = `${list.length} entr${list.length===1?"y":"ies"} · ${fmt(sum)}`;
   const ar = k => ui.tsort.k===k ? (ui.tsort.d>0?" ▲":" ▼") : "";
@@ -642,9 +685,35 @@ $("stack").onchange = e => { ui.stack = e.target.value; saveUi(); renderChart();
 function renderAll(){
   compute(); $("month").value = ui.month; $("range").value = ui.range; $("scope").value = ui.scope; $("stack").value = ui.stack; $("cents").checked = !!ui.cents;
   document.querySelectorAll("#viewSeg [data-view]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.view===ui.view)));
-  renderChips(); renderGroups(); renderKpis(); renderChart(); renderBreakdown(); renderMatrix(); fillCmpSelects(); renderCompare(); renderEntries();
+  renderChips(); renderGroups(); renderKpis(); renderChart(); renderBreakdown(); renderMatrix(); fillCmpSelects(); renderCompare(); renderEntries(); renderBanners();
   $("catlist").innerHTML = [...new Set([...CATS, ...V.allCats])].sort().map(c => `<option value="${esc(c)}">`).join("");
 }
+
+/* ---------- banners and pages ---------- */
+const vm = rows => `<div class="row">${rows.map(([l,v,c]) => `<div class="m"><div class="l">${l}</div><div class="v ${c||""}">${v}</div></div>`).join("")}</div>`;
+function renderBanners(){
+  if (!V) return;
+  const tots = V.months.map(monthTotal), sum = r2(tots.reduce((a,b)=>a+b,0)), hi = Math.max(...tots,0);
+  $("bn-months").innerHTML = vm([["Months shown", V.months.length], ["Total", fmt0(sum)], ["Average / month", fmt0(r2(sum/V.months.length))], ["Highest month", hi ? lbl(V.months[tots.indexOf(hi)])+" · "+fmt0(hi) : "—"]]);
+  const ta = monthTotal(ui.cmpA), tb = monthTotal(ui.cmpB), d = r2(ta-tb);
+  $("bn-compare").innerHTML = vm([[lbl(ui.cmpA), fmt0(ta)], [lbl(ui.cmpB), fmt0(tb)], ["Change", (d>0?"+":d<0?"−":"")+fmt0(Math.abs(d)), d>0?"neg":d<0?"pos":""]]);
+  $("bn-list").innerHTML = vm([["Entries", _list.length], ["Total", fmt0(r2(_list.reduce((a,i)=>a+i.amount,0)))], ["Yours", _list.filter(i => !i.base && !i.recurring).length], ["From repo", _list.filter(i => i.base).length], ["Recurring", _list.filter(i => i.recurring).length]]);
+}
+const VIEWS = {
+  overview:["Overview","Where the money went this month, and how it compares."],
+  months:["Month by month","Every category across the months you picked."],
+  compare:["Compare months","Put any two months side by side."],
+  expenses:["Expenses","Every entry behind the numbers, with search and sort."],
+  manage:["Manage","Recurring items, typical costs and categories."]
+};
+function showView(){
+  const k = location.hash.slice(1), v = VIEWS[k] ? k : "overview";
+  document.querySelectorAll(".view").forEach(el => el.classList.toggle("on", el.id === "v-"+v));
+  document.querySelectorAll("aside nav a").forEach(a => a.classList.toggle("on", a.dataset.v === v));
+  $("vtitle").textContent = VIEWS[v][0]; $("vsub").textContent = VIEWS[v][1]; $("ctl").hidden = v === "manage";
+  document.title = VIEWS[v][0] + " · Monthly Expenses";
+}
+addEventListener("hashchange", () => { showView(); scrollTo(0,0); });
 
 /* ---------- interactions ---------- */
 function setMonth(m){ if (!/^\d{4}-\d{2}$/.test(m)) return; moved = true; ui.month = m; ui.cmpA = m; ui.cmpB = addM(m,-1); renderAll(); }
@@ -668,7 +737,6 @@ document.addEventListener("click", e => {
   const ms = e.target.closest("[data-sort]"), ts = e.target.closest("[data-tsort]");
   if (ms) { const k = ms.dataset.sort; ui.msort = ui.msort.k===k ? {k, d:-ui.msort.d} : {k, d: k==="c"?1:-1}; saveUi(); renderMatrix(); }
   if (ts) { const k = ts.dataset.tsort; ui.tsort = ui.tsort.k===k ? {k, d:-ui.tsort.d} : {k, d: (k==="date"||k==="amount")?-1:1}; saveUi(); renderEntries(); }
-  const menu = document.querySelector("details.menu"); if (menu.open && !menu.contains(e.target)) menu.open = false;
 });
 /* chart hover + click */
 const tip = $("tip"), wrap = $("chartwrap");
@@ -769,6 +837,7 @@ applyTheme(localStorage.getItem(THEME_KEY) || (matchMedia("(prefers-color-scheme
 $("themeBtn").onclick = () => { const t = document.documentElement.dataset.theme==="dark" ? "light" : "dark"; localStorage.setItem(THEME_KEY,t); applyTheme(t); };
 
 /* load repo data, then render */
+showView();
 renderRules(); renderTpl(); renderAll();
 Promise.all([
   fetch("expenses.json").then(r => r.ok ? r.json() : []).catch(() => []),
